@@ -15,6 +15,19 @@ for t in {-24..-1}; do
     --out_png logs/layer_scan_plot_t${t}.png \
     --out_json logs/layer_scan_summary_t${t}.json
 done
+
+
+python3 stage11_llm_layer_scan.py \
+    --model gpt2 \
+    --tap_range -9 \
+    --calib calib/calib_prompts_v2_900.txt \
+    --eval calib/calib_eval_style_200.txt \
+    --pool_mode lastk --k_last 12 \
+    --sigma_px 4.0 --density_floor 3.0 --min_prom 0.45 \
+    --out_csv logs/layer_scan_metrics_t9.csv \
+    --out_png logs/layer_scan_plot_t9.png \
+    --out_json logs/layer_scan_summary_t9.json
+
 """
 
 import argparse, csv, json, math, os, numpy as np
