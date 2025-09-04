@@ -214,6 +214,7 @@ def build_parser():
     ap = argparse.ArgumentParser(description="Stage-11 (Steps 1–6) unified runner: warp + detect + denoise")
     # model / io
     ap.add_argument("--model", type=str, default="gpt2")
+    #ap.add_argument("--model", type=str, default="gpt2-medium")
     ap.add_argument("--tap", type=int, default=-9)
     ap.add_argument("--device", type=str, default="auto", choices=["auto","cpu","cuda","mps"])
     ap.add_argument("--seed", type=int, default=20259)
